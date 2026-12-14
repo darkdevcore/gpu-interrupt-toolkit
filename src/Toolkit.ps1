@@ -297,7 +297,7 @@ public static class RegTime {
     Write-Host ($fmt -f 'Ядро', 'CPU', 'Загрузка', 'Прерыв.+DPC', 'Прерыв./с', '') -ForegroundColor Cyan
     foreach ($r in $rows) {
         $n = @($r.Notes)
-        if ($r.Index -eq $chosen.Index) { $n += ('<- видеокарта сюда (CPU ' + $r.Best + ')') }
+        if ($r.Index -eq $chosen.Index) { $n += ('<- кандидат (CPU ' + $r.Best + ')') }
         if ($r.Has) {
             $line = $fmt -f $r.Index, ($r.Threads -join ','), ('{0:N1}%' -f $r.Load), ('{0:N2}%' -f $r.IntDpc), ('{0:N0}' -f $r.Rate), ($n -join '; ')
         } else {
@@ -315,7 +315,7 @@ public static class RegTime {
     $bytes   = [BitConverter]::GetBytes($newMask)
 
     if (-not $Apply) {
-        Write-Host 'Диагностика завершена. Реестр не изменён. Для применения используйте -Apply.' -ForegroundColor Cyan
+        Write-Host 'Диагностика завершена. Реестр не изменён. Для применения выберите пункт 2 в Start.bat или используйте -Apply.' -ForegroundColor Cyan
         return
     }
     $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -338,6 +338,7 @@ public static class RegTime {
     $verified = @(Import-Clixml -LiteralPath $backupPath -ErrorAction Stop)
     if($verified.Count -ne $snapshot.Count) { throw 'Не удалось проверить резервную копию.' }
     Write-Host "Снимок исходных значений: $backupPath"
+    foreach ($gpu in $gpus) { Write-Host "GPU: $(DevName $gpu)" }
     $confirm = Read-Host 'Применить предложенную настройку ко всем перечисленным GPU? Введите APPLY'
     if ($confirm -cne 'APPLY') { Write-Host 'Отменено. Реестр не изменён.'; return }
     $changed = $false
