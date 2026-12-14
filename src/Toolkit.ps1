@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [switch]$Apply,
     [ValidateRange(1,300)][int]$Seconds = 15,
@@ -18,7 +18,7 @@ $MeasureSec = $Seconds
 
 $ErrorActionPreference = 'Stop'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
-try { $Host.UI.RawUI.WindowTitle = 'Видеокарта -> самое свободное ядро' } catch {}
+try { $Host.UI.RawUI.WindowTitle = 'GPU Interrupt Toolkit | by darkdevcore' } catch {}
 
 $dir = Join-Path $PSScriptRoot '..\backups'
 $enumRoot = 'SYSTEM\CurrentControlSet\Enum'
@@ -66,7 +66,11 @@ function Short($d) {
 
 try {
     Write-Host ''
-    Write-Host '=== Видеокарта -> самое свободное ядро ===' -ForegroundColor Cyan
+    Write-Host '============================================================' -ForegroundColor DarkCyan
+    Write-Host '                 GPU INTERRUPT TOOLKIT' -ForegroundColor Cyan
+    Write-Host '                      by darkdevcore' -ForegroundColor White
+    Write-Host '============================================================' -ForegroundColor DarkCyan
+    Write-Host '  Видеокарта -> подбор CPU для обработки прерываний' -ForegroundColor Gray
     Write-Host ''
 
     # ---------- Процессор и его ядра ----------
@@ -383,5 +387,3 @@ catch {
     Write-Host ('Ошибка: ' + $_.Exception.Message) -ForegroundColor Red
     exit 1
 }
-
-

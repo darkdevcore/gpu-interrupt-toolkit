@@ -1,4 +1,4 @@
-@echo off
+﻿@echo off
 chcp 65001 >nul
 set "BATFILE=%~f0"
 fltmc >nul 2>&1 || (powershell -NoProfile -Command "Start-Process -FilePath $env:BATFILE -Verb RunAs" & exit /b)
@@ -19,7 +19,7 @@ $MeasureSec  = 15
 
 $ErrorActionPreference = 'Stop'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
-try { $Host.UI.RawUI.WindowTitle = 'Видеокарта -> самое свободное ядро' } catch {}
+try { $Host.UI.RawUI.WindowTitle = 'GPU Interrupt Toolkit | by darkdevcore' } catch {}
 
 $dir      = [IO.Path]::GetDirectoryName($env:BATFILE)
 $enumRoot = 'SYSTEM\CurrentControlSet\Enum'
@@ -67,7 +67,11 @@ function Short($d) {
 
 try {
     Write-Host ''
-    Write-Host '=== Видеокарта -> самое свободное ядро ===' -ForegroundColor Cyan
+    Write-Host '============================================================' -ForegroundColor DarkCyan
+    Write-Host '                 GPU INTERRUPT TOOLKIT' -ForegroundColor Cyan
+    Write-Host '                      by darkdevcore' -ForegroundColor White
+    Write-Host '============================================================' -ForegroundColor DarkCyan
+    Write-Host '  Видеокарта -> подбор CPU для обработки прерываний' -ForegroundColor Gray
     Write-Host ''
 
     # ---------- Процессор и его ядра ----------
