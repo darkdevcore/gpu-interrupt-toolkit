@@ -1,0 +1,6 @@
+/backups/
+/reports/
+*.log
+.vs/
+bin/
+obj/
